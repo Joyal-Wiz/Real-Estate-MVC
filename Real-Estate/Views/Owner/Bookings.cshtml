@@ -1,0 +1,39 @@
+﻿@model List<Real_Estate.Models.Booking>
+
+<h2>Booking Requests</h2>
+
+<table class="table">
+    <tr>
+        <th>Property</th>
+        <th>Move-in</th>
+        <th>Duration</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var b in Model)
+    {
+        <tr>
+            <td>@b.PropertyListing.Title</td>
+            <td>@b.MoveInDate.ToShortDateString()</td>
+            <td>@b.DurationMonths months</td>
+            <td>@b.Status</td>
+            <td>
+                @if (b.Status == "Pending")
+                {
+                    <form asp-action="UpdateStatus" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@b.Id" />
+                        <input type="hidden" name="status" value="Confirmed" />
+                        <button class="btn btn-success btn-sm">Approve</button>
+                    </form>
+
+                    <form asp-action="UpdateStatus" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@b.Id" />
+                        <input type="hidden" name="status" value="Rejected" />
+                        <button class="btn btn-danger btn-sm">Reject</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+</table>

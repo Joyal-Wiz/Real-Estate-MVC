@@ -1,0 +1,113 @@
+﻿@model List<Real_Estate.Models.PropertyListing>
+
+@using System.Text.Json
+
+@{
+    Layout = "_Layout";
+}
+
+<!-- ✅ Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+<!-- ✅ MAP -->
+<div id="map" style="height:400px; width:100%; margin-bottom:20px;"></div>
+
+<div class="container mt-4">
+    <h2>Browse Properties</h2>
+
+    <!-- 🔍 FILTER -->
+    <form method="get" class="row mb-4">
+        <input name="location" placeholder="Location" class="form-control col me-2" />
+        <input name="minPrice" placeholder="Min Price" class="form-control col me-2" />
+        <input name="maxPrice" placeholder="Max Price" class="form-control col me-2" />
+
+        <select name="type" class="form-control col me-2">
+            <option value="">All Types</option>
+            <option>Apartment</option>
+            <option>House</option>
+        </select>
+
+        <input name="bedrooms" placeholder="Bedrooms" class="form-control col me-2" />
+
+        <button type="submit" class="btn btn-primary col-2">Search</button>
+    </form>
+
+    <!-- 🏠 PROPERTY LIST -->
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+
+                    <!-- ✅ IMAGE -->
+                    @if (item.Images != null && item.Images.Count > 0)
+                    {
+                        <img src="@item.Images.First().ImageUrl"
+                             class="card-img-top"
+                             style="height:200px; object-fit:cover;" />
+                    }
+                    else if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl"
+                             class="card-img-top"
+                             style="height:200px; object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <img src="/images/no-image.png"
+                             class="card-img-top"
+                             style="height:200px; object-fit:cover;" />
+                    }
+
+                    <div class="card-body">
+                        <h5>@item.Title</h5>
+                        <p>@item.Address</p>
+                        <p><strong>₹@item.RentPerMonth</strong></p>
+
+                        <a href="/Home/Details/@item.Id" class="btn btn-sm btn-primary">View</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- ✅ Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    // ✅ Convert C# → JS (IMPORTANT)
+    var properties = @Html.Raw(JsonSerializer.Serialize(
+            Model.Select(p => new
+            {
+                title = p.Title,
+                address = p.Address,
+                rentPerMonth = p.RentPerMonth,
+                latitude = p.Latitude,
+                longitude = p.Longitude
+            })
+        ));
+
+    // Default location (Kochi)
+    var map = L.map('map').setView([9.9312, 76.2673], 10);
+
+    // OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Add markers
+    properties.forEach(function (p) {
+
+    if (p.latitude && p.longitude) {
+
+    var marker = L.marker([p.latitude, p.longitude]).addTo(map);
+
+    marker.bindPopup(`
+    <b>${p.title}</b><br>
+    ₹${p.rentPerMonth}<br>
+    ${p.address}
+    `);
+    }
+    });
+</script>

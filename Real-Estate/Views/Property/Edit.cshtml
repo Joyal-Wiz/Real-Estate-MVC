@@ -1,0 +1,71 @@
+﻿@model Real_Estate.ViewModels.Property.PropertyViewModel
+
+<h2>Edit Property</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label>Title</label>
+        <input asp-for="Title" />
+    </div>
+
+    <div>
+        <label>Description</label>
+        <input asp-for="Description" />
+    </div>
+
+    <div>
+        <label>Address</label>
+        <input asp-for="Address" />
+    </div>
+
+    <div>
+        <label>Latitude</label>
+        <input asp-for="Latitude" />
+    </div>
+
+    <div>
+        <label>Longitude</label>
+        <input asp-for="Longitude" />
+    </div>
+
+    <div>
+        <label>Rent</label>
+        <input asp-for="RentPerMonth" />
+    </div>
+
+    <div>
+        <label>Bedrooms</label>
+        <input asp-for="Bedrooms" />
+    </div>
+
+    <div>
+        <label>Bathrooms</label>
+        <input asp-for="Bathrooms" />
+    </div>
+
+    <div>
+        <label>Property Type</label>
+        <input asp-for="PropertyType" />
+    </div>
+
+    <div>
+        <label>Amenities</label>
+        <input asp-for="Amenities" />
+    </div>
+
+    <div>
+        <label>Available From</label>
+        <input asp-for="AvailableFrom" type="date" />
+    </div>
+
+    <div>
+        <label>Available To</label>
+        <input asp-for="AvailableTo" type="date" />
+    </div>
+
+    <button type="submit">Update</button>
+
+</form>

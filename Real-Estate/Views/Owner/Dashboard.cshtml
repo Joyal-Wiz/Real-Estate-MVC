@@ -1,0 +1,23 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h2>Owner Dashboard</h2>
+
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <div class="card p-3 text-center">
+                <h5>Total Properties</h5>
+                <h3>@ViewBag.TotalProperties</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 text-center">
+                <h5>Active Listings</h5>
+                <h3>@ViewBag.ActiveProperties</h3>
+            </div>
+        </div>
+    </div>
+</div>

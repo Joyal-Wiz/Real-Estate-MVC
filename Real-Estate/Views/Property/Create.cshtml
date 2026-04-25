@@ -1,0 +1,94 @@
+﻿@model Real_Estate.ViewModels.Property.PropertyViewModel
+
+@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h2>Add Property</h2>
+
+    <!-- 🔥 SHOW VALIDATION ERRORS -->
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+        <div class="mb-2">
+            <label>Title</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-2">
+            <label>Description</label>
+            <input asp-for="Description" class="form-control" />
+        </div>
+
+        <div class="mb-2">
+            <label>Address</label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="mb-2">
+            <label>Latitude</label>
+            <input asp-for="Latitude" class="form-control" />
+        </div>
+
+        <div class="mb-2">
+            <label>Longitude</label>
+            <input asp-for="Longitude" class="form-control" />
+        </div>
+
+        <div class="mb-2">
+            <label>Rent</label>
+            <input asp-for="RentPerMonth" class="form-control" />
+            <span asp-validation-for="RentPerMonth" class="text-danger"></span>
+        </div>
+
+        <div class="mb-2">
+            <label>Bedrooms</label>
+            <input asp-for="Bedrooms" class="form-control" />
+        </div>
+
+        <div class="mb-2">
+            <label>Bathrooms</label>
+            <input asp-for="Bathrooms" class="form-control" />
+        </div>
+
+        <div class="mb-2">
+            <label>Property Type</label>
+            <select asp-for="PropertyType" class="form-control">
+                <option>Apartment</option>
+                <option>House</option>
+            </select>
+        </div>
+
+        <div class="mb-2">
+            <label>Amenities</label>
+            <input asp-for="Amenities" class="form-control" />
+        </div>
+
+        <div class="mb-2">
+            <label>Available From</label>
+            <input asp-for="AvailableFrom" type="date" class="form-control" />
+        </div>
+
+        <div class="mb-2">
+            <label>Available To</label>
+            <input asp-for="AvailableTo" type="date" class="form-control" />
+        </div>
+
+        <!-- 🔥 IMAGE -->
+        <div class="mb-3">
+            <label>Property Images</label>
+            <input type="file" asp-for="ImageFiles" multiple class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

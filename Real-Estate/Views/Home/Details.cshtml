@@ -1,0 +1,69 @@
+﻿@model Real_Estate.Models.PropertyListing
+
+@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+
+    <h2>@Model.Title</h2>
+
+    <!-- 🔥 IMAGE GALLERY -->
+    <div class="row mb-3">
+        @if (Model.Images != null && Model.Images.Count > 0)
+        {
+            foreach (var img in Model.Images)
+            {
+                <div class="col-md-3 mb-2">
+                    <img src="@img.ImageUrl"
+                         class="img-fluid rounded"
+                         style="height:150px; object-fit:cover;" />
+                </div>
+            }
+        }
+        else if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <!-- fallback for single image -->
+            <img src="@Model.ImageUrl"
+                 class="img-fluid mb-3"
+                 style="max-height:400px; object-fit:cover;" />
+        }
+        else
+        {
+            <p>No images available</p>
+        }
+    </div>
+
+    <p><strong>Address:</strong> @Model.Address</p>
+    <p><strong>Rent:</strong> ₹@Model.RentPerMonth</p>
+    <p><strong>Bedrooms:</strong> @Model.Bedrooms</p>
+    <p><strong>Bathrooms:</strong> @Model.Bathrooms</p>
+
+    <p><strong>Amenities:</strong></p>
+    @if (!string.IsNullOrEmpty(Model.Amenities))
+    {
+        foreach (var a in Model.Amenities.Split(','))
+        {
+            <span class="badge bg-secondary me-1">@a.Trim()</span>
+        }
+    }
+
+</div>
+
+<form asp-controller="Booking" asp-action="Create" method="post" class="mt-4">
+
+    <input type="hidden" name="propertyId" value="@Model.Id" />
+
+    <div class="mb-2">
+        <label>Move-in Date</label>
+        <input type="date" name="moveInDate" class="form-control" required />
+    </div>
+
+    <div class="mb-2">
+        <label>Duration (months)</label>
+        <input type="number" name="duration" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-success">Request Booking</button>
+
+</form>
