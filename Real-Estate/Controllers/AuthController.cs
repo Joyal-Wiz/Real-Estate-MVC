@@ -48,11 +48,12 @@ namespace Real_Estate.Controllers
 
                 if (user.Role.ToString() == "Owner")
                     return RedirectToAction("Dashboard", "Owner");
+
                 if (user.Role.ToString() == "Renter")
                     return RedirectToAction("Dashboard", "Renter");
 
                 if (user.Role.ToString() == "Admin")
-                    return RedirectToAction("Index", "Home"); 
+                    return RedirectToAction("Dashboard", "Admin");
 
                 return RedirectToAction("Index", "Home"); 
             }

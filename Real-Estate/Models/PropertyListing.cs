@@ -13,7 +13,7 @@ namespace Real_Estate.Models
 
         public string Address { get; set; }
 
-        
+        public bool IsFlagged { get; set; } = false;
         public double Latitude { get; set; }
         public double Longitude { get; set; }
 

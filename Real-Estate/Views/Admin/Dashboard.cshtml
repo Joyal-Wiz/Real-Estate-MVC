@@ -1,0 +1,53 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <div class="row g-3">
+
+        <!-- Total Users -->
+        <div class="col-md-3">
+            <div class="card p-3 text-center shadow-sm">
+                <h6>Total Users</h6>
+                <h3>@ViewBag.TotalUsers</h3>
+            </div>
+        </div>
+
+        <!-- Total Properties -->
+        <div class="col-md-3">
+            <div class="card p-3 text-center shadow-sm">
+                <h6>Total Properties</h6>
+                <h3>@ViewBag.TotalProperties</h3>
+            </div>
+        </div>
+
+        <!-- Active Listings -->
+        <div class="col-md-3">
+            <div class="card p-3 text-center shadow-sm">
+                <h6>Active Listings</h6>
+                <h3 class="text-success">@ViewBag.ActiveListings</h3>
+            </div>
+        </div>
+
+        <!-- Total Bookings -->
+        <div class="col-md-3">
+            <div class="card p-3 text-center shadow-sm">
+                <h6>Total Bookings</h6>
+                <h3 class="text-primary">@ViewBag.TotalBookings</h3>
+            </div>
+        </div>
+
+        <!-- Flagged Listings -->
+        <div class="col-md-3">
+            <div class="card p-3 text-center shadow-sm">
+                <h6>Flagged Listings</h6>
+                <h3 class="text-danger">@ViewBag.Flagged</h3>
+            </div>
+        </div>
+
+    </div>
+
+</div>

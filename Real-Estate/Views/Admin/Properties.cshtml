@@ -1,0 +1,82 @@
+﻿@model List<Real_Estate.Models.PropertyListing>
+
+@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+
+    <h2>All Properties</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Owner Id</th>
+                <th>Status</th>
+                <th>Flag</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <!-- Title -->
+                    <td>@p.Title</td>
+
+                    <!-- Owner -->
+                    <td>@p.OwnerId</td>
+
+                    <!-- ✅ Active Status -->
+                    <td>
+                        @if (p.IsApproved)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inactive</span>
+                        }
+                    </td>
+
+                    <!-- ✅ Flag Status -->
+                    <td>
+                        @if (p.IsFlagged)
+                        {
+                            <span class="badge bg-danger">Flagged</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Normal</span>
+                        }
+                    </td>
+
+                    <!-- ✅ Actions -->
+                    <td>
+
+                        <!-- Activate / Deactivate -->
+                        <form asp-action="ToggleStatus" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@p.Id" />
+                            <button class="btn btn-sm @(p.IsApproved ? "btn-danger" : "btn-success")">
+                                @(p.IsApproved ? "Deactivate" : "Activate")
+                            </button>
+                        </form>
+
+                        <!-- Flag / Unflag -->
+                        <form asp-action="ToggleFlag" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@p.Id" />
+                            <button class="btn btn-sm @(p.IsFlagged ? "btn-secondary" : "btn-warning")">
+                                @(p.IsFlagged ? "Unflag" : "Flag")
+                            </button>
+                        </form>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+</div>

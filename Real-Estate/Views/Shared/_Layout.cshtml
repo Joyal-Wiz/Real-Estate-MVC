@@ -57,6 +57,21 @@
                         </li>
                     }
                 </ul>
+
+                @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Admin/Dashboard">Dashboard</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Admin/Users">Users</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Admin/Properties">Properties</a>
+                    </li>
+                }
             </div>
         </div>
     </nav>
