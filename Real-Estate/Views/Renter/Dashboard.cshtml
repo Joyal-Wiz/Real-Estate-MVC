@@ -1,0 +1,58 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+
+    <h2>Renter Dashboard</h2>
+    <p>Welcome, @ViewBag.Name 👋</p>
+
+    <div class="row mt-4">
+
+        <!-- Total Bookings -->
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h5>Total Bookings</h5>
+                <h3>@ViewBag.TotalBookings</h3>
+            </div>
+        </div>
+
+        <!-- Pending -->
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h5>Pending Requests</h5>
+                <h3>@ViewBag.Pending</h3>
+            </div>
+        </div>
+
+        <!-- Confirmed -->
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <h5>Confirmed Bookings</h5>
+                <h3>@ViewBag.Confirmed</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <!-- Browse -->
+            @* <div class="col-md-4">
+                <div class="card p-3">
+                    <h5>Find New Property</h5>
+                    <a href="/Home/Index" class="btn btn-primary">Browse Properties</a>
+                </div>
+            </div> *@
+
+        <!-- My Bookings -->
+        @* <div class="col-md-4">
+            <div class="card p-3">
+                <h5>View Your Bookings</h5>
+                <a href="/Renter/MyBookings" class="btn btn-success">My Bookings</a>
+            </div>
+        </div> *@
+
+    </div>
+
+</div>

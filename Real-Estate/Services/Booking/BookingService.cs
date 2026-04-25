@@ -34,4 +34,11 @@ public class BookingService : IBookingService
             await _context.SaveChangesAsync();
         }
     }
+    public async Task<List<Booking>> GetRenterBookings(int renterId)
+    {
+        return await _context.Bookings
+            .Include(b => b.PropertyListing)
+            .Where(b => b.RenterId == renterId)
+            .ToListAsync();
+    }
 }

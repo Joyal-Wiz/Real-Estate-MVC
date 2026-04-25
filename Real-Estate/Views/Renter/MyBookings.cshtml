@@ -1,0 +1,45 @@
+﻿@model List<Real_Estate.Models.Booking>
+
+@{
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h2>My Bookings</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Property</th>
+                <th>Move-in Date</th>
+                <th>Duration</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td>@b.PropertyListing.Title</td>
+                    <td>@b.MoveInDate.ToShortDateString()</td>
+                    <td>@b.DurationMonths months</td>
+                    <td>
+                        @if (b.Status == "Confirmed")
+                        {
+                            <span class="badge bg-success">Confirmed</span>
+                        }
+                        else if (b.Status == "Rejected")
+                        {
+                            <span class="badge bg-danger">Rejected</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
