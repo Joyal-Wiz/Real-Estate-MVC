@@ -1,39 +1,85 @@
 ﻿@model List<Real_Estate.Models.Booking>
 
-<h2>Booking Requests</h2>
+@{
+    Layout = "_Layout";
+}
 
-<table class="table">
-    <tr>
-        <th>Property</th>
-        <th>Move-in</th>
-        <th>Duration</th>
-        <th>Status</th>
-        <th>Action</th>
-    </tr>
+<div class="container mt-4">
 
-    @foreach (var b in Model)
-    {
-        <tr>
-            <td>@b.PropertyListing.Title</td>
-            <td>@b.MoveInDate.ToShortDateString()</td>
-            <td>@b.DurationMonths months</td>
-            <td>@b.Status</td>
-            <td>
-                @if (b.Status == "Pending")
-                {
-                    <form asp-action="UpdateStatus" method="post" style="display:inline;">
-                        <input type="hidden" name="id" value="@b.Id" />
-                        <input type="hidden" name="status" value="Confirmed" />
-                        <button class="btn btn-success btn-sm">Approve</button>
-                    </form>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Booking Requests</h2>
+        <span class="text-muted">Manage incoming booking requests</span>
+    </div>
 
-                    <form asp-action="UpdateStatus" method="post" style="display:inline;">
-                        <input type="hidden" name="id" value="@b.Id" />
-                        <input type="hidden" name="status" value="Rejected" />
-                        <button class="btn btn-danger btn-sm">Reject</button>
-                    </form>
-                }
-            </td>
-        </tr>
-    }
-</table>
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table align-middle table-hover">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Property</th>
+                            <th>Move-in</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var b in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@b.PropertyListing.Title</td>
+
+                                <td>@b.MoveInDate.ToShortDateString()</td>
+
+                                <td>@b.DurationMonths months</td>
+
+                                <td>
+                                    @if (b.Status == "Confirmed")
+                                    {
+                                        <span class="badge bg-success px-3 py-2">Confirmed</span>
+                                    }
+                                    else if (b.Status == "Rejected")
+                                    {
+                                        <span class="badge bg-danger px-3 py-2">Rejected</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+                                    @if (b.Status == "Pending")
+                                    {
+                                        <div class="d-flex justify-content-center gap-2">
+
+                                            <form asp-action="UpdateStatus" method="post">
+                                                <input type="hidden" name="id" value="@b.Id" />
+                                                <input type="hidden" name="status" value="Confirmed" />
+                                                <button class="btn btn-outline-success btn-sm">Approve</button>
+                                            </form>
+
+                                            <form asp-action="UpdateStatus" method="post">
+                                                <input type="hidden" name="id" value="@b.Id" />
+                                                <input type="hidden" name="status" value="Rejected" />
+                                                <button class="btn btn-outline-danger btn-sm">Reject</button>
+                                            </form>
+
+                                        </div>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>

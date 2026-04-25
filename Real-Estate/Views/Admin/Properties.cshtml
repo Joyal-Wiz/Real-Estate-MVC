@@ -6,77 +6,92 @@
 
 <div class="container mt-4">
 
-    <h2>All Properties</h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Property Management</h2>
+        <span class="text-muted">Manage and moderate all listings</span>
+    </div>
 
-    <table class="table table-bordered table-striped">
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Owner Id</th>
-                <th>Status</th>
-                <th>Flag</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body">
 
-        <tbody>
-            @foreach (var p in Model)
-            {
-                <tr>
-                    <!-- Title -->
-                    <td>@p.Title</td>
+            <div class="table-responsive">
+                <table class="table align-middle table-hover">
 
-                    <!-- Owner -->
-                    <td>@p.OwnerId</td>
+                    <thead class="table-light">
+                        <tr>
+                            <th>Property</th>
+                            <th>Owner</th>
+                            <th>Status</th>
+                            <th>Flag</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
 
-                    <!-- ✅ Active Status -->
-                    <td>
-                        @if (p.IsApproved)
+                    <tbody>
+                        @foreach (var p in Model)
                         {
-                            <span class="badge bg-success">Active</span>
+                            <tr>
+
+                                <td>
+                                    <div class="fw-semibold">@p.Title</div>
+                                </td>
+
+                                <td>
+                                    <span class="text-muted">#@p.OwnerId</span>
+                                </td>
+
+                                <td>
+                                    @if (p.IsApproved)
+                                    {
+                                        <span class="badge bg-success px-3 py-2">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary px-3 py-2">Inactive</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (p.IsFlagged)
+                                    {
+                                        <span class="badge bg-danger px-3 py-2">⚠ Flagged</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-light text-dark px-3 py-2">Normal</span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+
+                                    <div class="d-flex justify-content-center gap-2">
+
+                                        <form asp-action="ToggleStatus" method="post">
+                                            <input type="hidden" name="id" value="@p.Id" />
+                                            <button class="btn btn-sm @(p.IsApproved ? "btn-outline-danger" : "btn-outline-success")">
+                                                @(p.IsApproved ? "Deactivate" : "Activate")
+                                            </button>
+                                        </form>
+
+                                        <form asp-action="ToggleFlag" method="post">
+                                            <input type="hidden" name="id" value="@p.Id" />
+                                            <button class="btn btn-sm @(p.IsFlagged ? "btn-outline-secondary" : "btn-outline-warning")">
+                                                @(p.IsFlagged ? "Unflag" : "Flag")
+                                            </button>
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
                         }
-                        else
-                        {
-                            <span class="badge bg-secondary">Inactive</span>
-                        }
-                    </td>
+                    </tbody>
 
-                    <!-- ✅ Flag Status -->
-                    <td>
-                        @if (p.IsFlagged)
-                        {
-                            <span class="badge bg-danger">Flagged</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-success">Normal</span>
-                        }
-                    </td>
+                </table>
+            </div>
 
-                    <!-- ✅ Actions -->
-                    <td>
-
-                        <!-- Activate / Deactivate -->
-                        <form asp-action="ToggleStatus" method="post" style="display:inline;">
-                            <input type="hidden" name="id" value="@p.Id" />
-                            <button class="btn btn-sm @(p.IsApproved ? "btn-danger" : "btn-success")">
-                                @(p.IsApproved ? "Deactivate" : "Activate")
-                            </button>
-                        </form>
-
-                        <!-- Flag / Unflag -->
-                        <form asp-action="ToggleFlag" method="post" style="display:inline;">
-                            <input type="hidden" name="id" value="@p.Id" />
-                            <button class="btn btn-sm @(p.IsFlagged ? "btn-secondary" : "btn-warning")">
-                                @(p.IsFlagged ? "Unflag" : "Flag")
-                            </button>
-                        </form>
-
-                    </td>
-                </tr>
-            }
-        </tbody>
-
-    </table>
+        </div>
+    </div>
 
 </div>

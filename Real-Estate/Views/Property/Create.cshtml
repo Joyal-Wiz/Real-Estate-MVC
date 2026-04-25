@@ -5,88 +5,103 @@
 }
 
 <div class="container mt-4">
-    <h2>Add Property</h2>
 
-    <!-- 🔥 SHOW VALIDATION ERRORS -->
-    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Add Property</h2>
+        <a href="/Property/MyProperties" class="btn btn-outline-secondary">Back</a>
+    </div>
 
-    <form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="card border-0 shadow-sm rounded-4 p-4">
 
-        <div class="mb-2">
-            <label>Title</label>
-            <input asp-for="Title" class="form-control" />
-            <span asp-validation-for="Title" class="text-danger"></span>
-        </div>
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
-        <div class="mb-2">
-            <label>Description</label>
-            <input asp-for="Description" class="form-control" />
-        </div>
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
 
-        <div class="mb-2">
-            <label>Address</label>
-            <input asp-for="Address" class="form-control" />
-            <span asp-validation-for="Address" class="text-danger"></span>
-        </div>
+            <div class="row g-3">
 
-        <div class="mb-2">
-            <label>Latitude</label>
-            <input asp-for="Latitude" class="form-control" />
-        </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Title</label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger small"></span>
+                </div>
 
-        <div class="mb-2">
-            <label>Longitude</label>
-            <input asp-for="Longitude" class="form-control" />
-        </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Property Type</label>
+                    <select asp-for="PropertyType" class="form-select">
+                        <option>Apartment</option>
+                        <option>House</option>
+                    </select>
+                </div>
 
-        <div class="mb-2">
-            <label>Rent</label>
-            <input asp-for="RentPerMonth" class="form-control" />
-            <span asp-validation-for="RentPerMonth" class="text-danger"></span>
-        </div>
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Description</label>
+                    <input asp-for="Description" class="form-control" />
+                </div>
 
-        <div class="mb-2">
-            <label>Bedrooms</label>
-            <input asp-for="Bedrooms" class="form-control" />
-        </div>
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Address</label>
+                    <input asp-for="Address" class="form-control" />
+                    <span asp-validation-for="Address" class="text-danger small"></span>
+                </div>
 
-        <div class="mb-2">
-            <label>Bathrooms</label>
-            <input asp-for="Bathrooms" class="form-control" />
-        </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Latitude</label>
+                    <input asp-for="Latitude" class="form-control" />
+                </div>
 
-        <div class="mb-2">
-            <label>Property Type</label>
-            <select asp-for="PropertyType" class="form-control">
-                <option>Apartment</option>
-                <option>House</option>
-            </select>
-        </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Longitude</label>
+                    <input asp-for="Longitude" class="form-control" />
+                </div>
 
-        <div class="mb-2">
-            <label>Amenities</label>
-            <input asp-for="Amenities" class="form-control" />
-        </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Rent (₹)</label>
+                    <input asp-for="RentPerMonth" class="form-control" />
+                    <span asp-validation-for="RentPerMonth" class="text-danger small"></span>
+                </div>
 
-        <div class="mb-2">
-            <label>Available From</label>
-            <input asp-for="AvailableFrom" type="date" class="form-control" />
-        </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Bedrooms</label>
+                    <input asp-for="Bedrooms" class="form-control" />
+                </div>
 
-        <div class="mb-2">
-            <label>Available To</label>
-            <input asp-for="AvailableTo" type="date" class="form-control" />
-        </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Bathrooms</label>
+                    <input asp-for="Bathrooms" class="form-control" />
+                </div>
 
-        <!-- 🔥 IMAGE -->
-        <div class="mb-3">
-            <label>Property Images</label>
-            <input type="file" asp-for="ImageFiles" multiple class="form-control" />
-        </div>
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Amenities</label>
+                    <input asp-for="Amenities" class="form-control" placeholder="Comma separated" />
+                </div>
 
-        <button type="submit" class="btn btn-success">Save</button>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Available From</label>
+                    <input asp-for="AvailableFrom" type="date" class="form-control" />
+                </div>
 
-    </form>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Available To</label>
+                    <input asp-for="AvailableTo" type="date" class="form-control" />
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Property Images</label>
+                    <input type="file" asp-for="ImageFiles" multiple class="form-control" />
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <button type="submit" class="btn btn-success px-4">
+                    Save Property
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
 </div>
 
 @section Scripts {

@@ -6,64 +6,109 @@
 
 <div class="container mt-4">
 
-    <h2>@Model.Title</h2>
+    <div class="row g-4">
 
-    <!-- 🔥 IMAGE GALLERY -->
-    <div class="row mb-3">
-        @if (Model.Images != null && Model.Images.Count > 0)
-        {
-            foreach (var img in Model.Images)
-            {
-                <div class="col-md-3 mb-2">
-                    <img src="@img.ImageUrl"
-                         class="img-fluid rounded"
-                         style="height:150px; object-fit:cover;" />
+        <div class="col-md-7">
+
+            <div class="card border-0 shadow-sm rounded-4 p-3">
+
+                <h3 class="fw-bold mb-3">@Model.Title</h3>
+
+                <div class="row g-2 mb-3">
+                    @if (Model.Images != null && Model.Images.Count > 0)
+                    {
+                        foreach (var img in Model.Images)
+                        {
+                            <div class="col-md-4">
+                                <img src="@img.ImageUrl"
+                                     class="img-fluid rounded-3"
+                                     style="height:160px; object-fit:cover; width:100%;" />
+                            </div>
+                        }
+                    }
+                    else if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl"
+                             class="img-fluid rounded-3 mb-3"
+                             style="max-height:400px; object-fit:cover; width:100%;" />
+                    }
+                    else
+                    {
+                        <div class="text-muted">No images available</div>
+                    }
                 </div>
-            }
-        }
-        else if (!string.IsNullOrEmpty(Model.ImageUrl))
-        {
-            <!-- fallback for single image -->
-            <img src="@Model.ImageUrl"
-                 class="img-fluid mb-3"
-                 style="max-height:400px; object-fit:cover;" />
-        }
-        else
-        {
-            <p>No images available</p>
-        }
+
+                <div class="mb-3">
+                    <span class="fw-bold text-primary fs-4">₹@Model.RentPerMonth</span>
+                    <span class="text-muted"> / month</span>
+                </div>
+
+                <div class="mb-3">
+                    <p class="text-muted mb-1">📍 @Model.Address</p>
+                </div>
+
+                <div class="d-flex gap-4 mb-3">
+                    <div>
+                        <span class="fw-semibold">@Model.Bedrooms</span>
+                        <div class="text-muted small">Bedrooms</div>
+                    </div>
+                    <div>
+                        <span class="fw-semibold">@Model.Bathrooms</span>
+                        <div class="text-muted small">Bathrooms</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h6 class="fw-semibold mb-2">Amenities</h6>
+                    @if (!string.IsNullOrEmpty(Model.Amenities))
+                    {
+                        foreach (var a in Model.Amenities.Split(','))
+                        {
+                            <span class="badge bg-light text-dark border me-1 mb-1">@a.Trim()</span>
+                        }
+                    }
+                    else
+                    {
+                        <span class="text-muted">No amenities listed</span>
+                    }
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-5">
+
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+
+                <h5 class="fw-bold mb-3">Book this Property</h5>
+
+                <form asp-controller="Booking" asp-action="Create" method="post">
+
+                    <input type="hidden" name="propertyId" value="@Model.Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Move-in Date</label>
+                        <input type="date" name="moveInDate" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Duration (months)</label>
+                        <input type="number" name="duration" class="form-control" required />
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success">
+                            Request Booking
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
     </div>
-
-    <p><strong>Address:</strong> @Model.Address</p>
-    <p><strong>Rent:</strong> ₹@Model.RentPerMonth</p>
-    <p><strong>Bedrooms:</strong> @Model.Bedrooms</p>
-    <p><strong>Bathrooms:</strong> @Model.Bathrooms</p>
-
-    <p><strong>Amenities:</strong></p>
-    @if (!string.IsNullOrEmpty(Model.Amenities))
-    {
-        foreach (var a in Model.Amenities.Split(','))
-        {
-            <span class="badge bg-secondary me-1">@a.Trim()</span>
-        }
-    }
 
 </div>
-
-<form asp-controller="Booking" asp-action="Create" method="post" class="mt-4">
-
-    <input type="hidden" name="propertyId" value="@Model.Id" />
-
-    <div class="mb-2">
-        <label>Move-in Date</label>
-        <input type="date" name="moveInDate" class="form-control" required />
-    </div>
-
-    <div class="mb-2">
-        <label>Duration (months)</label>
-        <input type="number" name="duration" class="form-control" required />
-    </div>
-
-    <button type="submit" class="btn btn-success">Request Booking</button>
-
-</form>

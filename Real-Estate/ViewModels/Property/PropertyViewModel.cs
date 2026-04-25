@@ -30,7 +30,6 @@ namespace Real_Estate.ViewModels.Property
         public DateTime AvailableFrom { get; set; }
         public DateTime AvailableTo { get; set; }
 
-        // 🔥 IMAGE
         public List<IFormFile>? ImageFiles { get; set; }
     }
 }

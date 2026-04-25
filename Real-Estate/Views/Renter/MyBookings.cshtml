@@ -5,41 +5,61 @@
 }
 
 <div class="container mt-4">
-    <h2>My Bookings</h2>
 
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>Property</th>
-                <th>Move-in Date</th>
-                <th>Duration</th>
-                <th>Status</th>
-            </tr>
-        </thead>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">My Bookings</h2>
+        <span class="text-muted">Track your booking requests</span>
+    </div>
 
-        <tbody>
-            @foreach (var b in Model)
-            {
-                <tr>
-                    <td>@b.PropertyListing.Title</td>
-                    <td>@b.MoveInDate.ToShortDateString()</td>
-                    <td>@b.DurationMonths months</td>
-                    <td>
-                        @if (b.Status == "Confirmed")
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table align-middle table-hover">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Property</th>
+                            <th>Move-in Date</th>
+                            <th>Duration</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var b in Model)
                         {
-                            <span class="badge bg-success">Confirmed</span>
+                            <tr>
+
+                                <td class="fw-semibold">@b.PropertyListing.Title</td>
+
+                                <td>@b.MoveInDate.ToShortDateString()</td>
+
+                                <td>@b.DurationMonths months</td>
+
+                                <td>
+                                    @if (b.Status == "Confirmed")
+                                    {
+                                        <span class="badge bg-success px-3 py-2">Confirmed</span>
+                                    }
+                                    else if (b.Status == "Rejected")
+                                    {
+                                        <span class="badge bg-danger px-3 py-2">Rejected</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+                                    }
+                                </td>
+
+                            </tr>
                         }
-                        else if (b.Status == "Rejected")
-                        {
-                            <span class="badge bg-danger">Rejected</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-warning text-dark">Pending</span>
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
 </div>

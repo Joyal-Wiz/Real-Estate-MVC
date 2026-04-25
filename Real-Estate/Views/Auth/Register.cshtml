@@ -1,35 +1,67 @@
 ﻿@model Real_Estate.ViewModels.Auth.RegisterViewModel
+
 @{
     Layout = "_Layout";
 }
-<h2>Register</h2>
 
-<form asp-action="Register" method="post">
+<div class="container d-flex justify-content-center align-items-center" style="min-height:85vh;">
 
-    <div>
-        <label>Name</label>
-        <input asp-for="Name" />
+    <div class="card border-0 shadow-lg rounded-4 p-4" style="width: 450px;">
+
+        <div class="text-center mb-4">
+            <div class="mb-2" style="font-size:40px;">📝</div>
+            <h3 class="fw-bold">Create Account</h3>
+            <p class="text-muted mb-0">Register to get started</p>
+        </div>
+
+        <form asp-action="Register" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Name</label>
+                <input asp-for="Name" class="form-control form-control-lg" placeholder="Enter your name" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Email</label>
+                <input asp-for="Email" class="form-control form-control-lg" placeholder="Enter your email" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Password</label>
+                <input asp-for="Password" type="password" class="form-control form-control-lg" placeholder="Enter your password" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Role</label>
+                <select asp-for="Role" class="form-select form-select-lg">
+                    <option value="">Select Role</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Owner">Owner</option>
+                    <option value="Renter">Renter</option>
+                </select>
+                <span asp-validation-for="Role" class="text-danger small"></span>
+            </div>
+
+            <div class="d-grid mt-3">
+                <button type="submit" class="btn btn-success btn-lg">
+                    Register
+                </button>
+            </div>
+
+        </form>
+
+        <div class="text-center mt-4">
+            <small class="text-muted">
+                Already have an account?
+                <a href="/Auth/Login" class="fw-semibold text-decoration-none">Login</a>
+            </small>
+        </div>
+
     </div>
 
-    <div>
-        <label>Email</label>
-        <input asp-for="Email" />
-    </div>
-
-    <div>
-        <label>Password</label>
-        <input asp-for="Password" type="password" />
-    </div>
-
-    <div>
-        <label>Role</label>
-        <select asp-for="Role">
-            <option value="Admin">Admin</option>
-            <option value="Owner">Owner</option>
-            <option value="Renter">Renter</option>
-        </select>
-    </div>
-
-    <button type="submit">Register</button>
-
-</form>
+</div>

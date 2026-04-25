@@ -1,20 +1,66 @@
 ﻿@model List<Real_Estate.Models.User>
 
-<h2>Users</h2>
+@{
+    Layout = "_Layout";
+}
 
-<table class="table table-bordered">
-    <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Role</th>
-    </tr>
+<div class="container mt-4">
 
-    @foreach (var u in Model)
-    {
-        <tr>
-            <td>@u.Name</td>
-            <td>@u.Email</td>
-            <td>@u.Role</td>
-        </tr>
-    }
-</table>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">User Management</h2>
+        <span class="text-muted">View all registered users</span>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var u in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    <div class="fw-semibold">@u.Name</div>
+                                </td>
+
+                                <td>
+                                    <span class="text-muted">@u.Email</span>
+                                </td>
+
+                                <td>
+                                    @if (u.Role.ToString() == "Admin")
+                                    {
+                                        <span class="badge bg-dark px-3 py-2">Admin</span>
+                                    }
+                                    else if (u.Role.ToString() == "Owner")
+                                    {
+                                        <span class="badge bg-primary px-3 py-2">Owner</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success px-3 py-2">Renter</span>
+                                    }
+                                </td>
+
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
